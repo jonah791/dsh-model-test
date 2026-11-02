@@ -145,14 +145,20 @@
   sessions/<sessionId>/attempts/<turn>-<n>.md    # 逐次尝试的产出（**判据打回的样本也留** · 2026-09-25 新增）
 ```
 
-### 4.2 工具面（宿主侧，初步）
+### 4.2 工具面（宿主侧）
+
+以 `src/index.ts` 实际注册为准（本表逐条对照 `grep "name: '"` 核对过）：
+
 | 工具名 | 意图 | 调用点 |
 |---|---|---|
-| `modeltest_card_list` / `_read` / `_write` | 卡库读写 | 卡管理 UI、游玩会话启动、卡编辑 Agent |
-| `tavern_lorebook_match` | 世界书触发匹配（纯函数） | 装配器（**唯一**调用点）、单测 |
-| `modeltest_assemble` | 产出装配单 | 正文/候选/后台三条路径**共用** |
-| `tavern_state_apply` | 应用状态变更 | **仅**后台结算 Agent |
+| `modeltest_cards` | 卡库清点（只读）：列出卡目录里全部人物卡（id / 文件名 / 字节 / 来源格式），**不读卡内容**。用来先量迁移源规模 | 迁移核对前先量规模 |
+| `modeltest_card` | 读一张卡（只读）：解释后的字段（名称/人设/场景/开场/示例）+ 原始字段名全集 + 文件 sha256 | 迁移核对与开局 |
+| `modeltest_worldbooks` | 世界书清点 / 导入（只读源）：不给 `name` 只列清单；给 `name` 按 ST 格式导入并回报「多少条被解释 / 多少条跳过 / 哪些字段未建模但已原样保留」 | 世界书迁移 |
+| `modeltest_assemble` | 产出装配单（纯函数、无 IO） | 正文 / 候选 / 后台三条路径**共用** |
+| `modeltest_play` | 玩一轮：装配 → 真实调用模型 → 落盘装配单 / 历史 / 快照，回报本轮 token 与缓存读数。判据 A1 要求「说出来的上下文」与「装配单记的上下文」逐字节一致 | 面板「玩一轮」与工具**必须**同走 `src/session.ts` 一条路径 |
 | `modeltest_rollback` | 原子回退 | 游玩 UI、命令 |
+
+> 「调用点」列只写已核对到的；空着的不代表没人调，只代表**我还没逐点核**。
 
 ### 4.3 装配器契约
 `assemble(card, lorebook, preset, script, history, state, turnInput) -> { manifest, messages }`
@@ -471,6 +477,12 @@
 ---
 
 ## 8. 实践修订记录
+
+- **2026-11-03 工具面表按实际注册表重写（三个名字从来没存在过）**：
+  - 语义**被修正（假名）**：§4.2 原文写着 `modeltest_card_list` / `tavern_lorebook_match` / `tavern_state_apply`，这三个名字在**整个工作区的代码里一次都没出现过**——`code_search` 全仓零命中，唯一命中就是这份文档自己。照着它们写调用会直接 `unknown tool`。比「漏写工具」更糟：漏写只是少知道，写假名是**主动指错路**。
+  - 语义**被补充（缺项）**：同表漏了实际注册的 `modeltest_cards` / `modeltest_card` / `modeltest_worldbooks` / `modeltest_play` 四个，现按 `src/index.ts` 的 `description` 逐条补上意图。
+  - 成因：那张表的标题当时带着「（初步）」二字，它是**设计草图**不是实现清单——建成后没人回来对齐。⇒ 「初步」这种标记必须配一个到期点，否则它就是一个永远不用兑现的承诺。
+  - 判据：`node scripts/semantic-audit.mjs --measure-coverage` 该条从 3/6 变 6/6。
 
 - **2026-09-23 卡片字段宏 + 逐轮可归因（跑实验时暴露的两处缺口）**：
   - 语义**被补充**：`pushCard()` 的字段也过宏（`renderCardMacros`，变量表与预设块独立）——
