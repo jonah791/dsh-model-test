@@ -174,7 +174,7 @@ const sampleReport = normalizePath(process.env['SAMPLE_REPORT']
 
 /** 用 node 直接跑子脚本（不经 shell：路径含空格时 shell 会拆开——2026-09-22 的假红灯教训）。 */
 function runNode(args) {
-  const r = spawnSync(process.execPath, args, { encoding: 'utf8' })
+  const r = spawnSync(process.execPath, args, { windowsHide: true, encoding: 'utf8' })
   return { status: r.status, stdout: r.stdout ?? '', stderr: r.stderr ?? '', error: r.error }
 }
 
@@ -328,7 +328,7 @@ for (const run of runs) {
     })
     continue
   }
-  const reportRes = spawnSync(pythonCmd, [sampleReport, draft.file], { encoding: 'utf8' })
+  const reportRes = spawnSync(pythonCmd, [sampleReport, draft.file], { windowsHide: true, encoding: 'utf8' })
   if (reportRes.status !== 0) {
     rows.push({ ...run, draftFile: draft.file, error: '度量失败：' + (reportRes.stderr ?? '').trim().slice(0, 200) })
     continue

@@ -11,7 +11,7 @@
  * 于是真数据判据整组跳过、PASS 静默降强。本脚本因此显式换算路径，并把跳过计入裁决。
  *
  * ⚠ 仪器纪律（2026-09-22 实测修复）：**「测试器没起来」必须与「判据失败」分开报**。
- * 原先 `spawnSync(..., { shell: true })` 让命令经 cmd.exe，而 `process.execPath` 在 Windows 是
+ * 原先 `spawnSync(..., { windowsHide: true, shell: true })` 让命令经 cmd.exe，而 `process.execPath` 在 Windows 是
  * `C:\Program Files\nodejs\node.exe` —— **路径里的空格被 cmd 拆开**，进程起不来；
  * 又因 `run.status ?? 1` 把 `null` 映射成 1，于是「仪器起不来」被误报成「判据失败」（退出码 1）。
  * 现在：不借 shell（node 的 `--test` 自己展开 glob），且 `run.error` 单独判 ⇒ 退出码 3。
@@ -94,6 +94,7 @@ console.log('\n[1/3] 运行判据测试 …\n');
 // ⚠ 不借 shell：`process.execPath` 含空格时会被 cmd.exe 拆开（见文件头「仪器纪律」）。
 // node 的 `--test` 自己展开 glob —— 与本仓 `npm test` 同一写法。
 const run = spawnSync(process.execPath, ['--test', 'tests/*.test.mjs'], {
+  windowsHide: true,
   cwd: root, env, stdio: 'inherit',
 });
 const instrumentError = run.error ? String(run.error.message ?? run.error) : null;
