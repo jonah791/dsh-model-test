@@ -14,7 +14,7 @@
   <a href="https://github.com/jonah791/dsh-model-test"><img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version"></a>
   <img src="https://img.shields.io/badge/License-MIT-green" alt="license">
   <img src="https://img.shields.io/badge/TypeScript-3178C6" alt="TypeScript">
-  <img src="https://img.shields.io/badge/tests-131%20passed-brightgreen" alt="tests">
+  <img src="https://img.shields.io/badge/tests-126%20passed-brightgreen" alt="tests">
 </p>
 
 运行在 DeepSeek Harness 上的**模型测试台**：把「一个模型 + 一套上下文编排」变成**可复算的读数**。
@@ -222,7 +222,9 @@ node scripts/context-report.mjs --data <dataDir> <session>
 cd self-plugins/dsh-model-test && npm test
 ```
 
-**131 条用例**（跑一次得到）。
+**131 条用例，其中 126 passed / 5 skipped / 0 failed**（2026-11-03 实测 `npm test`）。
+
+⚠ 为什么分成两个数（2026-11-03 由 `scripts/readme-number-claim-verify.mjs` 抓出）：此前 badge 写「tests-131 passed」，而实际 pass 是 126、另外 5 条是 **skipped**。131 是**用例总数**，126 才是**通过数**——把总数写成「passed」是**口径不符**（与「数字陈旧」不同：陈旧是没跟上，口径是把两个量当成一个）。badge 已改为 126 passed；需要总数时看这一行。
 
 ## 相关文档
 
