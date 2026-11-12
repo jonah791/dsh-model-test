@@ -287,6 +287,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'modeltest_cards',
+    deferLoading: true,
     description: '酒馆卡库清点（只读）：列出配置的卡目录里全部人物卡（id/文件名/字节/来源格式）。用于确认迁移源规模与寻址，不读卡内容。',
     parameters: {
       limit: { type: 'number', description: '最多返回多少条（缺省 200）' },
@@ -327,6 +328,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'modeltest_card',
+    deferLoading: true,
     description: '读取一张人物卡（只读）：解释后的字段（名称/人设/场景/开场/示例）+ 原始字段名全集 + 文件 sha256。用于迁移核对与开局。',
     parameters: {
       id: { type: 'string', description: '卡 id 或文件名（来自 modeltest_cards）' },
@@ -383,6 +385,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'modeltest_worldbooks',
+    deferLoading: true,
     description: '世界书清点/导入（只读源）：不给 name 时列出全部世界书；给 name 时按 ST 格式导入并回报「多少条被解释、多少条跳过、哪些字段未建模但已原样保留」。',
     parameters: {
       name: { type: 'string', description: '世界书名（不含 .json）；缺省=只列清单' },
@@ -430,6 +433,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'modeltest_assemble',
+    deferLoading: true,
     description: '装配一轮请求并落盘装配单（不调模型）：给卡/会话/输入，产出「哪些片段进哪个槽位、命中什么关键词、各占多少字节」的字节账，并自检「装配单重建的 body 是否逐字节等于将要发出的 body」。',
     parameters: {
       cardId: { type: 'string', description: '卡 id' },
@@ -527,6 +531,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'modeltest_play',
+    deferLoading: true,
     description: '玩一轮：装配 → 真实调用模型 → 落盘装配单/历史/快照，并把这一轮的 token 与缓存读数回报。落地后「说出来的上下文」与「装配单记的上下文」必须逐字节一致（判据 A1），否则本轮标记为不一致。',
     parameters: {
       cardId: { type: 'string', description: '卡 id' },
@@ -686,6 +691,7 @@ export function apply(ctx: Context, config: Config): void {
 
   ctx.tools.register(defineTool({
     name: 'modeltest_rollback',
+    deferLoading: true,
     description: '原子回退：把会话的正文与状态一起还原到第 N 轮的快照（两文件同生共死）。没有完整快照时响亮拒绝，不做部分回退。',
     parameters: {
       session: { type: 'string', description: '会话 id' },
