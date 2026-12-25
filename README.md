@@ -12,7 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/jonah791/dsh-model-test"><img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version"></a>
-  <img src="https://img.shields.io/badge/License-MIT-green" alt="license">
+  <img src="https://img.shields.io/badge/License-PolyForm_Noncommercial_1.0.0-orange" alt="license">
   <img src="https://img.shields.io/badge/TypeScript-3178C6" alt="TypeScript">
   <img src="https://img.shields.io/badge/tests-126%20passed-brightgreen" alt="tests">
 </p>
@@ -31,7 +31,7 @@
 > 它技术上仍能跑完整对话（`modeltest_play`），但那**不是它的存在理由，而是它取数的手段**。
 
 > 与上游 `flizzywine/dsh-tavern` 的关系：**独立实现，不 fork**（上游为 AGPL-3.0）。
-> 只借鉴**接口、行为与文件格式**，不复制其源码片段。许可：**MIT**（自持）。
+> 只借鉴**接口、行为与文件格式**，不复制其源码片段。许可：**PolyForm Noncommercial License 1.0.0**（自持）。
 
 ## 快速开始
 
